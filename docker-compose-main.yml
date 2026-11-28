@@ -1,0 +1,22 @@
+version: "3.6"
+
+services:
+  bot-api-service:
+    image: bot-api-service:dev
+    container_name: bot-api-service-dev-2
+    build:
+      context: .
+      dockerfile: ./dockerfiles/api.Dockerfile
+    env_file:
+        - ./bot_service/src/backend/etc/.env
+    # volumes:
+    #   - ./common:/app/common
+    healthcheck:
+      test: curl --fail http://localhost:8081/api/v1/health || exit 1
+      interval: 40s
+      timeout: 30s
+      retries: 3
+      start_period: 60s
+    ports:
+      - 8081:8081
+    restart: "unless-stopped"
