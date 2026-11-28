@@ -69,8 +69,9 @@ askanswers/
 git clone [https://github.com/Chayanrwt/askanswers.git](https://github.com/Chayanrwt/askanswers.git)
 cd askanswers
 python -m venv .venv
-source .venv/Scripts/activate
+source .venv/Scripts/activate      # macOS/Linux: source .venv/bin/activate
 pip install -r bot_service/src/backend/requirements.txt
 cp .env.example .env
-uvicorn bot_service.src.backend.main:app --host 0.0.0.0 --port 8000 --reload
+cd bot_service/src/backend
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
